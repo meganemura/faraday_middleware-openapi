@@ -67,7 +67,9 @@ module FaradayMiddleware
           body = request_body.deep_stringify_keys
           body.deep_transform_values do |value|
             case value
-            when Faraday::FilePart
+            # Faraday 2 moved FilePart to the faraday-multipart gem, so a file part
+            # is anything that reads like an IO rather than one class.
+            when ->(v) { v.respond_to?(:read) && v.respond_to?(:rewind) }
               value.yield_self {|x| v = x.read; x.rewind; v }
             else
               value

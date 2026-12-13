@@ -44,7 +44,7 @@ RSpec.describe FaradayMiddleware::OpenAPI::RequestValidator do
       context "when the request body is valid" do
         let(:request_body) do
           {
-            file: Faraday::FilePart.new(StringIO.new("A"), 'text/plain'),
+            file: StringIO.new("A"),
             fileName: "A.txt",
           }
         end
@@ -58,7 +58,7 @@ RSpec.describe FaradayMiddleware::OpenAPI::RequestValidator do
       context "when the request body is invalid" do
         let(:request_body) do
           {
-            file: Faraday::FilePart.new(StringIO.new("A"), 'text/plain'),
+            file: StringIO.new("A"),
             # fileName: 1, # (required)
           }
         end
